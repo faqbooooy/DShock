@@ -1,8 +1,16 @@
 # DShock
 
-[Русский](README.ru.md) · [Download](https://github.com/faqbooooy/DShock/releases/latest)
+[Русский](README.ru.md) · [Download](https://github.com/faqbooooy/DShock/releases/latest) · [Verify download or uninstall](docs/install.md)
 
 DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It can expose the controller as a virtual DualShock 4 or Xbox 360 controller.
+
+This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
+
+## Screenshots
+
+<img src="docs/screenshots/home.png" alt="DShock home showing a DualShock 4 v1 connected over Bluetooth" width="360"> <img src="docs/screenshots/vibration.png" alt="DShock vibration strength and individual motor tests" width="360">
+
+[Settings and battery saver screenshot](docs/screenshots/settings.png)
 
 ## Install
 
@@ -21,6 +29,6 @@ If a game reacts twice to a single press, **Settings → Connection diagnostics*
 
 ## Updates and local data
 
-At startup, release builds check GitHub for a newer stable release. **Open GitHub** opens the release page in your browser. **Later** returns to the app. Download and run the new installer to update.
+At startup, DShock checks GitHub for a newer stable release. Choose **Update** to download and install it, or use the [latest release](https://github.com/faqbooooy/DShock/releases/latest) to update manually.
 
 Settings and profiles are stored in `%APPDATA%\DShock\config.json`. Updates preserve that file. Startup options are in **Settings**.

@@ -1,8 +1,16 @@
 # DShock
 
-[English](README.md) · [Скачать](https://github.com/faqbooooy/DShock/releases/latest)
+[English](README.md) · [Скачать](https://github.com/faqbooooy/DShock/releases/latest) · [Проверка загрузки и удаление](docs/install.ru.md)
 
 DShock — приложение для DualShock 4 в трее Windows. Геймпад подключается по USB или Bluetooth. Для игры DShock может создать виртуальный DualShock 4 или Xbox 360.
+
+Здесь находятся официальные сборки для Windows, документация и [сценарий установщика](installer/DShock.iss). Исходный код приложения закрыт.
+
+## Скриншоты
+
+<img src="docs/screenshots/home.png" alt="Главное окно с DualShock 4 v1, подключённым по Bluetooth" width="360"> <img src="docs/screenshots/vibration.png" alt="Настройка силы вибрации и отдельные тесты моторов DShock" width="360">
+
+[Скриншот настроек и энергосбережения](docs/screenshots/settings.png)
 
 ## Установка
 
@@ -21,6 +29,6 @@ DShock — приложение для DualShock 4 в трее Windows. Гейм
 
 ## Обновления и настройки пользователя
 
-При запуске релизная сборка проверяет, есть ли на GitHub более новая стабильная версия. **Open GitHub** открывает страницу релиза в браузере, а **Later** возвращает в приложение. Чтобы обновиться, скачай и запусти новый установщик.
+При запуске DShock проверяет, есть ли на GitHub новая стабильная версия. Выбери **Update** для загрузки и установки или скачай установщик из [последнего релиза](https://github.com/faqbooooy/DShock/releases/latest) для ручного обновления.
 
 Настройки и профили хранятся в `%APPDATA%\DShock\config.json`. При обновлении этот файл сохраняется. Параметры автозапуска находятся в **Settings**.
