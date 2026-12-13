@@ -6,35 +6,39 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## [Windows x64 preview 1.1.0](https://github.com/faqbooooy/DShock/releases/tag/v1.1.0-preview.1)
+## [Download DShock 1.1.0 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.0/DShock-Setup-x64.exe)
 
-Try the new interface, stick calibration, Native mode and profile tools. Extract the entire ZIP and run DShock.exe. DualSense and multi-controller support are experimental. The screenshot uses sample data.
+<img src="docs/screenshots/preview-en.png" width="420" alt="DShock 1.1.0">
 
-<img src="docs/screenshots/preview-en.png" alt="DShock 1.1.0 preview in English" width="420">
-
-## Stable release screenshots
-
-<img src="docs/screenshots/home.png" alt="DShock home showing a DualShock 4 v1 connected over Bluetooth" width="360"> <img src="docs/screenshots/vibration.png" alt="DShock vibration strength and individual motor tests" width="360">
-
-[Settings and battery saver screenshot](docs/screenshots/settings.png)
+DShock 1.1.0 with simulated data
 
 ## Install
 
 1. Download **DShock-Setup-x64.exe** from [GitHub Releases](https://github.com/faqbooooy/DShock/releases/latest) and run it on 64-bit Windows 10 version 1809 or later, or Windows 11.
 2. The installer includes .NET Desktop Runtime 8 and checks for ViGEmBus. If the driver is missing, Setup offers to install the bundled driver and reports whether a restart is needed.
-3. Connect the controller and open DShock from the tray. Choose **DS4 Native** or **Xbox 360** on the home screen.
+3. Connect the controller and open DShock from the tray. Choose **Native** (no virtual controller), **Virtual DS4** or **Xbox 360**. Only virtual modes require ViGEmBus at runtime. Native needs physical device visibility in the game.
 
 If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
+
+## Features in 1.1.0
+
+- **Settings → Devices, language & updates** selects English or Russian, battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
+- **Controls → Health & calibration** measures report frequency, interval variation, button presses, stick travel and drift. Release both sticks, collect 100 reports, move both sticks through their full range, then review and apply the suggested profile deadzones. Undo is available. The tool does not measure end-to-end game latency.
+- **Profile → Manage profiles** links running games, copies settings to another executable, pins a profile, returns to automatic mode, imports or exports JSON and applies stick curve presets. A profile pinned while its game is running is released on exit. Otherwise select Automatic or restart.
+- **Controls → Remap buttons** allows model selection, game-only keyboard bindings, layout review and undo. Optional pointer shortcut suppression waits up to 55 ms for the second button on the virtual output. Physical input is unaffected.
+- Use the tray context menu for profiles, modes, pointer pause or Bluetooth disconnect. **Settings → Connection diagnostics** checks driver availability and queries [HidHide](https://docs.nefarius.at/projects/HidHide/CLI-Usage/) without editing the lists.
+- Saving preserves the previous version as config.json.bak. If loading fails, choose recovery, new defaults or cancel. The unreadable file is archived before replacement.
+- Multi-controller operation and baseline DualSense support are experimental. No adaptive triggers or advanced haptics. Report layout reference [Linux hid-playstation](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c).
 
 ## Controls and profiles
 
 - **Controls** adjusts stick deadzones, trigger thresholds and button mapping. **Lightbar** adjusts color and brightness. **Vibration** adjusts strength and runs a test.
 - **Touchpad & Gyro** can move the mouse pointer. The gyro activates while you hold **L2** and has its own sensitivity and inversion settings.
-- The **Profiles** icon on the home screen opens per-game settings. Choose **Add game**, select the game's actual `.exe`, then edit the profile. DShock applies it when the linked game runs and falls back to **Default** when no linked game is running.
+- The **Profile** row on the home screen shows the active profile and opens per-game settings. Choose **Add game**, select the game's actual `.exe`, then edit the profile. DShock applies it when the linked game runs and falls back to **Default** when no linked game is running.
 - The tray icon changes color at each 10% charge threshold, from white at the lowest level to orange at full charge. Hover over it to see the exact reading when available.
 
 ## Updates and local data
 
-At startup, DShock checks GitHub for a newer stable release. Choose **Update** to download and install it, or use the [latest release](https://github.com/faqbooooy/DShock/releases/latest) to update manually.
+At startup, release builds check GitHub for a newer stable release. Choose **Update** to download and verify the installer. Approve Windows elevation if prompted. DShock closes while Setup replaces its files and starts again when Setup succeeds. The downloaded installer is temporary. If in-app installation is unavailable, choose **Open GitHub** to install manually.
 
 Settings and profiles are stored in `%APPDATA%\DShock\config.json`. Updates preserve that file. Startup options are in **Settings**.
