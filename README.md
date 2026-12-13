@@ -6,7 +6,13 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## Screenshots
+## [Windows x64 preview 1.1.0](https://github.com/faqbooooy/DShock/releases/tag/v1.1.0-preview.1)
+
+Try the new interface, stick calibration, Native mode and profile tools. Extract the entire ZIP and run DShock.exe. DualSense and multi-controller support are experimental. The screenshot uses sample data.
+
+<img src="docs/screenshots/preview-en.png" alt="DShock 1.1.0 preview in English" width="420">
+
+## Stable release screenshots
 
 <img src="docs/screenshots/home.png" alt="DShock home showing a DualShock 4 v1 connected over Bluetooth" width="360"> <img src="docs/screenshots/vibration.png" alt="DShock vibration strength and individual motor tests" width="360">
 

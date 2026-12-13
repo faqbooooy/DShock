@@ -91,11 +91,6 @@ begin
   Result := '';
   if IsAutomaticUpdate then
   begin
-    if not RegKeyExists(HKLM, ViGEmServiceKey) then
-    begin
-      Result := 'Install ViGEmBus first or run DShock Setup interactively to install it.';
-      Exit;
-    end;
     if not SaveStringToFile(ExpandConstant('{src}\setup.ready'), 'ready', False) then
     begin
       Result := 'DShock could not start the update.';
@@ -117,17 +112,11 @@ begin
   if DriverNeedsRestart or RegKeyExists(HKLM, ViGEmServiceKey) then
     Exit;
 
-  if WizardSilent then
-  begin
-    Result := 'Install ViGEmBus first or run DShock Setup interactively to install it.';
+  if WizardSilent or IsAutomaticUpdate then
     Exit;
-  end;
 
-  if MsgBox('DShock needs the ViGEmBus driver. Install the bundled driver now?', mbConfirmation, MB_YESNO) <> IDYES then
-  begin
-    Result := 'DShock needs ViGEmBus. Install the driver to continue.';
+  if MsgBox('Virtual controllers require ViGEmBus. Install the bundled driver now? Choose No to use Native mode only.', mbConfirmation, MB_YESNO) <> IDYES then
     Exit;
-  end;
 
   ExtractTemporaryFile('DShock-ViGEmBus.exe');
   if not Exec(ExpandConstant('{tmp}\DShock-ViGEmBus.exe'), '/norestart', '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
@@ -153,7 +142,7 @@ begin
   begin
     if Assigned(UpdateForm) then
       UpdateForm.Hide;
-    if DriverReady and not DriverNeedsRestart then
+    if not DriverNeedsRestart then
       if not ExecAsOriginalUser(ExpandConstant('{app}\DShock.exe'),
         '--show --updated ' + ExpandConstant('{param:DSHOCKUPDATE|}'),
         ExpandConstant('{app}'), SW_SHOWNORMAL, ewNoWait, Code) then
@@ -166,7 +155,7 @@ begin
 
   DriverReady := Exec(ExpandConstant('{app}\DShock.exe'), '--check-driver', ExpandConstant('{app}'),
     SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
-  if not DriverReady then
+  if not DriverReady and RegKeyExists(HKLM, ViGEmServiceKey) then
     SuppressibleMsgBox('ViGEmBus is installed but DShock could not connect to it. Restart Windows, then launch DShock. If it still fails, repair ViGEmBus.',
       mbInformation, MB_OK, IDOK);
 end;
@@ -178,7 +167,7 @@ end;
 
 function CanLaunchDShock: Boolean;
 begin
-  Result := DriverReady and not DriverNeedsRestart;
+  Result := not DriverNeedsRestart;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

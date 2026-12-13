@@ -6,7 +6,13 @@ DShock — приложение для DualShock 4 в трее Windows. Гейм
 
 Здесь находятся официальные сборки для Windows, документация и [сценарий установщика](installer/DShock.iss). Исходный код приложения закрыт.
 
-## Скриншоты
+## [Предварительная версия 1.1.0 для Windows x64](https://github.com/faqbooooy/DShock/releases/tag/v1.1.0-preview.1)
+
+Русский интерфейс, калибровка стиков, режим без эмуляции и новые инструменты для профилей. Распакуй ZIP целиком и запусти DShock.exe. DualSense и несколько геймпадов пока поддерживаются экспериментально. На снимке показаны тестовые данные.
+
+<img src="docs/screenshots/preview-ru.png" alt="DShock 1.1.0 Preview на русском языке" width="420">
+
+## Скриншоты стабильной версии
 
 <img src="docs/screenshots/home.png" alt="Главное окно с DualShock 4 v1, подключённым по Bluetooth" width="360"> <img src="docs/screenshots/vibration.png" alt="Настройка силы вибрации и отдельные тесты моторов DShock" width="360">
 
