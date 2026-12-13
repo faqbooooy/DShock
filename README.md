@@ -6,11 +6,11 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## [Download DShock 1.1.0 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.0/DShock-Setup-x64.exe)
+## [Download DShock 1.1.1 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.1/DShock-Setup-x64.exe)
 
-<img src="docs/screenshots/preview-en.png" width="420" alt="DShock 1.1.0">
+<img src="docs/screenshots/preview-en.png" width="400" alt="DShock 1.1.1"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
 
-DShock 1.1.0 with simulated data
+Home screen and settings with simulated data
 
 ## Install
 
@@ -20,9 +20,10 @@ DShock 1.1.0 with simulated data
 
 If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
 
-## Features in 1.1.0
+## Features in 1.1.1
 
-- **Settings → Devices, language & updates** selects English or Russian, battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
+- **Settings → Language** switches between English and Russian immediately and saves your choice.
+- **Settings → Devices & updates** offers a battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
 - **Controls → Health & calibration** measures report frequency, interval variation, button presses, stick travel and drift. Release both sticks, collect 100 reports, move both sticks through their full range, then review and apply the suggested profile deadzones. Undo is available. The tool does not measure end-to-end game latency.
 - **Profile → Manage profiles** links running games, copies settings to another executable, pins a profile, returns to automatic mode, imports or exports JSON and applies stick curve presets. A profile pinned while its game is running is released on exit. Otherwise select Automatic or restart.
 - **Controls → Remap buttons** allows model selection, game-only keyboard bindings, layout review and undo. Optional pointer shortcut suppression waits up to 55 ms for the second button on the virtual output. Physical input is unaffected.
