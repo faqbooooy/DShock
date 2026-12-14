@@ -6,13 +6,15 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## [Download DShock 1.1.2 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.2/DShock-Setup-x64.exe)
+## [Download DShock 1.1.3 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.3/DShock-Setup-x64.exe)
 
 <img src="docs/screenshots/preview-en.png" width="400" alt="DShock"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
 
 Home screen and settings with simulated data
 
-## Game profiles in 1.1.2
+## Game profiles in 1.1.3
+
+Automatic switching now detects games that restrict access to their loaded modules when Windows allows reading the executable path. Existing profiles keep their file paths.
 
 <img src="docs/screenshots/profiles-list-en.png" width="400" alt="Game cards and automatic switching"> <img src="docs/screenshots/profiles-edit-en.png" width="400" alt="Demo profile settings">
 
@@ -28,7 +30,7 @@ Choose **Add game**, select a running window or the game executable, then pick y
 
 If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
 
-## Features in 1.1.2
+## Features in 1.1.3
 
 - **Settings → Language** switches between English and Russian immediately and saves your choice.
 - **Settings → Devices & updates** offers a battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
@@ -44,6 +46,7 @@ If a game reacts twice to a single press, **Settings → Connection diagnostics*
 - **Controls** adjusts stick deadzones, trigger thresholds and button mapping. **Lightbar** adjusts color and brightness. **Vibration** adjusts strength and runs a test.
 - **Touchpad & Gyro** can move the mouse pointer. The gyro activates while you hold **L2** and has its own sensitivity and inversion settings.
 - Open **Profile → Add game**, pick a running window or the game executable, then choose the default profile, another game or factory settings and select **Create profile**. Use **Import** for JSON. With auto-switching enabled, DShock applies the running game’s profile and returns to Default when all linked games close.
+- DShock checks the full path first. If only one profile uses that executable name, it also matches by name when a game moves or Windows hides the path. Another app with the same filename can activate that profile. Keyboard mappings require the exact path. To replace a launcher with the actual game process, open the game card and choose **••• → Link a running process**.
 - The tray icon changes color at each 10% charge threshold, from white at the lowest level to orange at full charge. Hover over it to see the exact reading when available.
 
 ## Updates and local data
