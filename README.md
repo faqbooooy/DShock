@@ -6,15 +6,13 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## [Download DShock 1.1.1 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.1/DShock-Setup-x64.exe)
+## [Download DShock 1.1.2 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.2/DShock-Setup-x64.exe)
 
-<img src="docs/screenshots/preview-en.png" width="400" alt="DShock 1.1.1"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
+<img src="docs/screenshots/preview-en.png" width="400" alt="DShock"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
 
 Home screen and settings with simulated data
 
-## Profile editor preview
-
-The 1.1.1 installer still uses the previous interface. These screenshots show a sample profile in a development build.
+## Game profiles in 1.1.2
 
 <img src="docs/screenshots/profiles-list-en.png" width="400" alt="Game cards and automatic switching"> <img src="docs/screenshots/profiles-edit-en.png" width="400" alt="Demo profile settings">
 
@@ -30,12 +28,12 @@ Choose **Add game**, select a running window or the game executable, then pick y
 
 If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
 
-## Features in 1.1.1
+## Features in 1.1.2
 
 - **Settings → Language** switches between English and Russian immediately and saves your choice.
 - **Settings → Devices & updates** offers a battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
 - **Controls → Health & calibration** measures report frequency, interval variation, button presses, stick travel and drift. Release both sticks, collect 100 reports, move both sticks through their full range, then review and apply the suggested profile deadzones. Undo is available. The tool does not measure end-to-end game latency.
-- **Profile → Manage profiles** links running games, copies settings to another executable, pins a profile, returns to automatic mode, imports or exports JSON and applies stick curve presets. A profile pinned while its game is running is released on exit. Otherwise select Automatic or restart.
+- **Profile → game card** opens the editor without activating the profile. Changes save automatically. Use **•••** to rename, relink, duplicate, export, apply a stick curve preset, reset or delete a game profile. Pinning a running game lasts until it exits. Otherwise enable auto-switching manually or restart DShock.
 - **Controls → Remap buttons** allows model selection, game-only keyboard bindings, layout review and undo. Optional pointer shortcut suppression waits up to 55 ms for the second button on the virtual output. Physical input is unaffected.
 - Use the tray context menu for profiles, modes, pointer pause or Bluetooth disconnect. **Settings → Connection diagnostics** checks driver availability and queries [HidHide](https://docs.nefarius.at/projects/HidHide/CLI-Usage/) without editing the lists.
 - Saving preserves the previous version as config.json.bak. If loading fails, choose recovery, new defaults or cancel. The unreadable file is archived before replacement.
@@ -45,7 +43,7 @@ If a game reacts twice to a single press, **Settings → Connection diagnostics*
 
 - **Controls** adjusts stick deadzones, trigger thresholds and button mapping. **Lightbar** adjusts color and brightness. **Vibration** adjusts strength and runs a test.
 - **Touchpad & Gyro** can move the mouse pointer. The gyro activates while you hold **L2** and has its own sensitivity and inversion settings.
-- The **Profile** row on the home screen shows the active profile and opens per-game settings. Choose **Add game**, select the game's actual `.exe`, then edit the profile. DShock applies it when the linked game runs and falls back to **Default** when no linked game is running.
+- Open **Profile → Add game**, pick a running window or the game executable, then choose the default profile, another game or factory settings and select **Create profile**. Use **Import** for JSON. With auto-switching enabled, DShock applies the running game’s profile and returns to Default when all linked games close.
 - The tray icon changes color at each 10% charge threshold, from white at the lowest level to orange at full charge. Hover over it to see the exact reading when available.
 
 ## Updates and local data
