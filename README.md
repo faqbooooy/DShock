@@ -12,6 +12,16 @@ This repository hosts official Windows releases, documentation, and the [install
 
 Home screen and settings with simulated data
 
+## Profile editor preview
+
+The 1.1.1 installer still uses the previous interface. These screenshots show a sample profile in a development build.
+
+<img src="docs/screenshots/profiles-list-en.png" width="400" alt="Game cards and automatic switching"> <img src="docs/screenshots/profiles-edit-en.png" width="400" alt="Demo profile settings">
+
+Open a game card to edit button mappings, stick response, vibration and lighting while another profile stays active. Changes save automatically.
+
+Choose **Add game**, select a running window or the game executable, then pick your starting settings. With auto-switching enabled, DShock applies the profile when the game starts. Use **•••** to change the executable, duplicate the profile or export its settings.
+
 ## Install
 
 1. Download **DShock-Setup-x64.exe** from [GitHub Releases](https://github.com/faqbooooy/DShock/releases/latest) and run it on 64-bit Windows 10 version 1809 or later, or Windows 11.
