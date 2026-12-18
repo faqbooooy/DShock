@@ -6,15 +6,20 @@ DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It c
 
 This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
 
-## [Download DShock 1.1.3 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.1.3/DShock-Setup-x64.exe)
+## [Download DShock 1.2.0 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.2.0/DShock-Setup-x64.exe)
 
 <img src="docs/screenshots/preview-en.png" width="400" alt="DShock"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
 
 Home screen and settings with simulated data
 
-## Game profiles in 1.1.3
+## What is new in 1.2.0
 
-Automatic switching now detects games that restrict access to their loaded modules when Windows allows reading the executable path. Existing profiles keep their file paths.
+- **Redesigned Deck interface** with **DeckDark** and **DeckLight** themes, responsive layout scaling, live hardware telemetry, collapsible **Pro mode**, and structured tabs (**Overview**, **Sticks**, **Buttons**, **Gyro & Touch**, **Profiles**).
+- **Independent Left (L3) and Right (R3) stick sensitivity** with real-time response curve graphs, curve presets (**Linear**, **Shooter**, **Racing**, **Custom**), and dual-range trigger sliders in Pro mode.
+- **3D gyroscope sphere visualizer and sensor calibration** with at-rest gyro bias compensation alongside touchpad mouse controls.
+- **Updated Profiles & System layout** showing up to four profile cards per row alongside compact Startup, Power & Battery, and Driver Diagnostics cards.
+
+## Game profiles
 
 <img src="docs/screenshots/profiles-list-en.png" width="400" alt="Game cards and automatic switching"> <img src="docs/screenshots/profiles-edit-en.png" width="400" alt="Demo profile settings">
 
@@ -30,7 +35,7 @@ Choose **Add game**, select a running window or the game executable, then pick y
 
 If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
 
-## Features in 1.1.3
+## Features in 1.2.0
 
 - **Settings → Language** switches between English and Russian immediately and saves your choice.
 - **Settings → Devices & updates** offers a battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
@@ -43,9 +48,9 @@ If a game reacts twice to a single press, **Settings → Connection diagnostics*
 
 ## Controls and profiles
 
-- **Controls** adjusts stick deadzones, trigger thresholds and button mapping. **Lightbar** adjusts color and brightness. **Vibration** adjusts strength and runs a test.
-- **Touchpad & Gyro** can move the mouse pointer. The gyro activates while you hold **L2** and has its own sensitivity and inversion settings.
-- Open **Profile → Add game**, pick a running window or the game executable, then choose the default profile, another game or factory settings and select **Create profile**. Use **Import** for JSON. With auto-switching enabled, DShock applies the running game’s profile and returns to Default when all linked games close.
+- **Sticks & Buttons** adjust independent stick sensitivity, deadzones, trigger ranges and button mapping. **Light & Rumble** adjusts lightbar color, brightness, vibration strength and motor tests.
+- **Gyro & Touch** can move the mouse pointer, visualize 3D gyro orientation, calibrate gyro bias at rest, and activate gyro while holding **L2**.
+- Open **Profiles → Add game**, pick a running window or the game executable, then choose the default profile, another game or factory settings and select **Create profile**. Use **Import** for JSON. With auto-switching enabled, DShock applies the running game’s profile and returns to Default when all linked games close.
 - DShock checks the full path first. If only one profile uses that executable name, it also matches by name when a game moves or Windows hides the path. Another app with the same filename can activate that profile. Keyboard mappings require the exact path. To replace a launcher with the actual game process, open the game card and choose **••• → Link a running process**.
 - The tray icon changes color at each 10% charge threshold, from white at the lowest level to orange at full charge. Hover over it to see the exact reading when available.
 
