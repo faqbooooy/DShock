@@ -18,6 +18,6 @@ Get-FileHash .\DShock-Setup-x64.exe -Algorithm SHA256
 
 ## Uninstall
 
-1. Exit with **Settings → Quit DShock**.
+1. Exit with **App settings → Quit DShock**.
 2. In Windows **Settings → Apps**, find **DShock** under **Installed apps** (Windows 11) or **Apps & features** (Windows 10) and select **Uninstall**.
 3. If you also want to remove your settings and profiles, delete the `%APPDATA%\DShock` folder separately. ViGEmBus remains installed and may be used by other apps.

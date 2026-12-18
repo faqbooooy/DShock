@@ -1,61 +1,81 @@
-# DShock
+# DShock 1.3.0
 
-[Русский](README.ru.md) · [Download](https://github.com/faqbooooy/DShock/releases/latest) · [Verify download or uninstall](docs/install.md)
+[Русский](README.ru.md) · **[Download for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.3.0/DShock-Setup-x64.exe)** · [Release notes](https://github.com/faqbooooy/DShock/releases/tag/v1.3.0) · [Install & uninstall](docs/install.md)
 
-DShock is a Windows tray app for using a DualShock 4 over USB or Bluetooth. It can expose the controller as a virtual DualShock 4 or Xbox 360 controller.
+DShock lets you use a DualShock 4 on Windows over USB or Bluetooth. Open the tray panel to check battery life, switch emulation modes or select a controller. Each game can have its own controller mode and lightbar color.
 
-This repository hosts official Windows releases, documentation, and the [installer script](installer/DShock.iss). The application source code is private.
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![Main panel · dark](docs/screenshots/home-en-dark.png)](docs/screenshots/home-en-dark.png) | [![Main panel · light](docs/screenshots/home-en-light.png)](docs/screenshots/home-en-light.png) |
 
-## [Download DShock 1.2.0 for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.2.0/DShock-Setup-x64.exe)
+> [!IMPORTANT]
+> Before upgrading, quit DShock and back up `%APPDATA%\DShock\config.json`. Version 1.3.0 removes button remapping, keyboard bindings and game covers. The next settings save drops those fields from the file.
 
-<img src="docs/screenshots/preview-en.png" width="400" alt="DShock"> <img src="docs/screenshots/language-en.png" width="400" alt="Русский / English">
+## First run
 
-Home screen and settings with simulated data
+1. Run **DShock-Setup-x64.exe** on Windows 10 version 1809 or later, or Windows 11 (x64). Setup includes .NET 8 and offers to install ViGEmBus if it is missing.
+2. Connect your DualShock 4 and open DShock from the tray. Choose **Off** if your game supports the physical controller directly. The controller must be visible to the game.
+3. Choose **Xbox** for XInput games or **DS4** for a virtual DualShock 4. Both modes require ViGEmBus. If a button press registers twice, check HidHide under **App settings → Drivers & diagnostics**.
 
-## What is new in 1.2.0
+## Controller setup
 
-- **Redesigned Deck interface** with **DeckDark** and **DeckLight** themes, responsive layout scaling, live hardware telemetry, collapsible **Pro mode**, and structured tabs (**Overview**, **Sticks**, **Buttons**, **Gyro & Touch**, **Profiles**).
-- **Independent Left (L3) and Right (R3) stick sensitivity** with real-time response curve graphs, curve presets (**Linear**, **Shooter**, **Racing**, **Custom**), and dual-range trigger sliders in Pro mode.
-- **3D gyroscope sphere visualizer and sensor calibration** with at-rest gyro bias compensation alongside touchpad mouse controls.
-- **Updated Profiles & System layout** showing up to four profile cards per row alongside compact Startup, Power & Battery, and Driver Diagnostics cards.
+- **Sticks & triggers.** Set a response curve, sensitivity and deadzone for each stick. Adjust the L2 and R2 ranges independently.
+- **Gyro & touchpad.** Check movement on the 3D model. Enable pointer control with the touchpad or hold L2 to aim with the gyro.
+- **Lightbar & vibration.** Pick a color and brightness, show battery status or turn the light off. Adjust and test each motor individually.
+- **Game profiles.** Open the layers icon at the top of the panel. Link a running process or an `.exe` file. Profiles override only emulation and lightbar settings. DShock restores your defaults when you exit the game.
+- **App settings.** Choose the theme, language, startup behavior, idle timeout and battery alerts. Use up to four controllers.
 
-## Game profiles
+## Screenshots
 
-<img src="docs/screenshots/profiles-list-en.png" width="400" alt="Game cards and automatic switching"> <img src="docs/screenshots/profiles-edit-en.png" width="400" alt="Demo profile settings">
+Expand a section and click an image for a closer look. These DShock 1.3.0 windows use sample controller, driver and game data.
 
-Open a game card to edit button mappings, stick response, vibration and lighting while another profile stays active. Changes save automatically.
+<details>
+<summary>Sticks & triggers</summary>
 
-Choose **Add game**, select a running window or the game executable, then pick your starting settings. With auto-switching enabled, DShock applies the profile when the game starts. Use **•••** to change the executable, duplicate the profile or export its settings.
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![Sticks & triggers · dark](docs/screenshots/sticks-en-dark.png)](docs/screenshots/sticks-en-dark.png) | [![Sticks & triggers · light](docs/screenshots/sticks-en-light.png)](docs/screenshots/sticks-en-light.png) |
 
-## Install
+</details>
 
-1. Download **DShock-Setup-x64.exe** from [GitHub Releases](https://github.com/faqbooooy/DShock/releases/latest) and run it on 64-bit Windows 10 version 1809 or later, or Windows 11.
-2. The installer includes .NET Desktop Runtime 8 and checks for ViGEmBus. If the driver is missing, Setup offers to install the bundled driver and reports whether a restart is needed.
-3. Connect the controller and open DShock from the tray. Choose **Native** (no virtual controller), **Virtual DS4** or **Xbox 360**. Only virtual modes require ViGEmBus at runtime. Native needs physical device visibility in the game.
+<details>
+<summary>Gyro & touchpad</summary>
 
-If a game reacts twice to a single press, **Settings → Connection diagnostics** links to the official HidHide download. [HidHide setup guide](https://docs.nefarius.at/projects/HidHide/Simple-Setup-Guide/)
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![Gyro & touchpad · dark](docs/screenshots/motion-en-dark.png)](docs/screenshots/motion-en-dark.png) | [![Gyro & touchpad · light](docs/screenshots/motion-en-light.png)](docs/screenshots/motion-en-light.png) |
 
-## Features in 1.2.0
+</details>
 
-- **Settings → Language** switches between English and Russian immediately and saves your choice.
-- **Settings → Devices & updates** offers a battery alert threshold (0% disables it), manual updates and up to four controller slots. Multiple pads share the active profile. Player 1 controls the keyboard, mouse, tray indicator, alerts and motor tests.
-- **Controls → Health & calibration** measures report frequency, interval variation, button presses, stick travel and drift. Release both sticks, collect 100 reports, move both sticks through their full range, then review and apply the suggested profile deadzones. Undo is available. The tool does not measure end-to-end game latency.
-- **Profile → game card** opens the editor without activating the profile. Changes save automatically. Use **•••** to rename, relink, duplicate, export, apply a stick curve preset, reset or delete a game profile. Pinning a running game lasts until it exits. Otherwise enable auto-switching manually or restart DShock.
-- **Controls → Remap buttons** allows model selection, game-only keyboard bindings, layout review and undo. Optional pointer shortcut suppression waits up to 55 ms for the second button on the virtual output. Physical input is unaffected.
-- Use the tray context menu for profiles, modes, pointer pause or Bluetooth disconnect. **Settings → Connection diagnostics** checks driver availability and queries [HidHide](https://docs.nefarius.at/projects/HidHide/CLI-Usage/) without editing the lists.
-- Saving preserves the previous version as config.json.bak. If loading fails, choose recovery, new defaults or cancel. The unreadable file is archived before replacement.
-- Multi-controller operation and baseline DualSense support are experimental. No adaptive triggers or advanced haptics. Report layout reference [Linux hid-playstation](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c).
+<details>
+<summary>Lightbar & vibration</summary>
 
-## Controls and profiles
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![Lightbar & vibration · dark](docs/screenshots/feedback-en-dark.png)](docs/screenshots/feedback-en-dark.png) | [![Lightbar & vibration · light](docs/screenshots/feedback-en-light.png)](docs/screenshots/feedback-en-light.png) |
 
-- **Sticks & Buttons** adjust independent stick sensitivity, deadzones, trigger ranges and button mapping. **Light & Rumble** adjusts lightbar color, brightness, vibration strength and motor tests.
-- **Gyro & Touch** can move the mouse pointer, visualize 3D gyro orientation, calibrate gyro bias at rest, and activate gyro while holding **L2**.
-- Open **Profiles → Add game**, pick a running window or the game executable, then choose the default profile, another game or factory settings and select **Create profile**. Use **Import** for JSON. With auto-switching enabled, DShock applies the running game’s profile and returns to Default when all linked games close.
-- DShock checks the full path first. If only one profile uses that executable name, it also matches by name when a game moves or Windows hides the path. Another app with the same filename can activate that profile. Keyboard mappings require the exact path. To replace a launcher with the actual game process, open the game card and choose **••• → Link a running process**.
-- The tray icon changes color at each 10% charge threshold, from white at the lowest level to orange at full charge. Hover over it to see the exact reading when available.
+</details>
 
-## Updates and local data
+<details>
+<summary>Game profiles</summary>
 
-At startup, release builds check GitHub for a newer stable release. Choose **Update** to download and verify the installer. Approve Windows elevation if prompted. DShock closes while Setup replaces its files and starts again when Setup succeeds. The downloaded installer is temporary. If in-app installation is unavailable, choose **Open GitHub** to install manually.
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![Game profiles · dark](docs/screenshots/profiles-en-dark.png)](docs/screenshots/profiles-en-dark.png) | [![Game profiles · light](docs/screenshots/profiles-en-light.png)](docs/screenshots/profiles-en-light.png) |
 
-Settings and profiles are stored in `%APPDATA%\DShock\config.json`. Updates preserve that file. Startup options are in **Settings**.
+</details>
+
+<details>
+<summary>App settings</summary>
+
+| Dark theme | Light theme |
+| :---: | :---: |
+| [![App settings · dark](docs/screenshots/settings-en-dark.png)](docs/screenshots/settings-en-dark.png) | [![App settings · light](docs/screenshots/settings-en-light.png)](docs/screenshots/settings-en-light.png) |
+
+</details>
+
+## Updates
+
+Click **Update** at the bottom of the panel to check for a new version. The DShock installer is unsigned. For manual downloads, verify the SHA-256 against the release notes.
+
+[ViGEmBus license](installer/notices/ViGEmBus-LICENSE.txt) · [ViGEm Client license](installer/notices/ViGEmClient-LICENSE.txt)
