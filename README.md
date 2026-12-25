@@ -25,6 +25,16 @@ DShock lets you use a DualShock 4 on Windows over USB or Bluetooth. Open the tra
 - **Game profiles.** Open the layers icon at the top of the panel. Link a running process or an `.exe` file. Profiles override only emulation and lightbar settings. DShock restores your defaults when you exit the game.
 - **App settings.** Choose the theme, language, startup behavior, idle timeout and battery alerts. Use up to four controllers.
 
+## Themes (source)
+
+In addition to the classic **Dark** and **Light** themes, the latest source code adds three noir comic book themes switchable live from **App settings** or the tray menu:
+
+- **Sin City** — stark ink, bone white and crimson accents.
+- **Gotham Rain** — moody slate-blue night palette with amber accents.
+- **Newsprint** — warm vintage pulp paper with ink shadows.
+
+When a noir theme is active, the **Comic effects** panel lets you toggle Ben-Day halftone shading, hover speedlines, action bursts (`POW` / `BZZT` / `SNAP!`) and animated rain independently.
+
 ## Screenshots
 
 Expand a section and click an image for a closer look. These DShock 1.3.0 windows use sample controller, driver and game data.
