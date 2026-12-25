@@ -1,6 +1,6 @@
-# DShock 1.3.0
+# DShock 1.4.0
 
-[Русский](README.ru.md) · **[Download for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.3.0/DShock-Setup-x64.exe)** · [Release notes](https://github.com/faqbooooy/DShock/releases/tag/v1.3.0) · [Install & uninstall](docs/install.md)
+[Русский](README.ru.md) · **[Download for Windows x64](https://github.com/faqbooooy/DShock/releases/download/v1.4.0/DShock-Setup-x64.exe)** · [Release notes](https://github.com/faqbooooy/DShock/releases/tag/v1.4.0) · [Install & uninstall](docs/install.md)
 
 DShock lets you use a DualShock 4 on Windows over USB or Bluetooth. Open the tray panel to check battery life, switch emulation modes or select a controller. Each game can have its own controller mode and lightbar color.
 
@@ -9,7 +9,7 @@ DShock lets you use a DualShock 4 on Windows over USB or Bluetooth. Open the tra
 | [![Main panel · dark](docs/screenshots/home-en-dark.png)](docs/screenshots/home-en-dark.png) | [![Main panel · light](docs/screenshots/home-en-light.png)](docs/screenshots/home-en-light.png) |
 
 > [!IMPORTANT]
-> Before upgrading, quit DShock and back up `%APPDATA%\DShock\config.json`. Version 1.3.0 removes button remapping, keyboard bindings and game covers. The next settings save drops those fields from the file.
+> If upgrading from 1.2.x or earlier, quit DShock and back up `%APPDATA%\DShock\config.json`. Version 1.3.0+ removed button remapping, keyboard bindings and game covers.
 
 ## First run
 
@@ -25,19 +25,20 @@ DShock lets you use a DualShock 4 on Windows over USB or Bluetooth. Open the tra
 - **Game profiles.** Open the layers icon at the top of the panel. Link a running process or an `.exe` file. Profiles override only emulation and lightbar settings. DShock restores your defaults when you exit the game.
 - **App settings.** Choose the theme, language, startup behavior, idle timeout and battery alerts. Use up to four controllers.
 
-## Themes (source)
+## Themes & Comic FX
 
-In addition to the classic **Dark** and **Light** themes, the latest source code adds three noir comic book themes switchable live from **App settings** or the tray menu:
+DShock 1.4.0 includes five live-switchable themes available from **App settings** and the system tray menu:
 
+- **Dark** & **Light** — classic clean themes.
 - **Sin City** — stark ink, bone white and crimson accents.
 - **Gotham Rain** — moody slate-blue night palette with amber accents.
 - **Newsprint** — warm vintage pulp paper with ink shadows.
 
-When a noir theme is active, the **Comic effects** panel lets you toggle Ben-Day halftone shading, hover speedlines, action bursts (`POW` / `BZZT` / `SNAP!`) and animated rain independently.
+When a noir theme is active, the **Comic effects** panel lets you toggle Ben-Day halftone shading, hover speedlines, comic action bursts (`POW` / `BZZT` / `SNAP!`) and animated rain independently.
 
 ## Screenshots
 
-Expand a section and click an image for a closer look. These DShock 1.3.0 windows use sample controller, driver and game data.
+Expand a section and click an image for a closer look.
 
 <details>
 <summary>Sticks & triggers</summary>
